@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy"
+    content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https://image.tmdb.org; connect-src 'self' https://api.github.com">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0d0d10">
+  <meta name="description" content="Sorteador de filmes e séries para indecisos">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-title" content="Sorteador">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icone-192.png">
+  <link rel="apple-touch-icon" href="icone-apple.png">
+  <title>Pires Film Sorteador</title>
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+  <header class="topo">
+    <div class="marca"><img class="marca-logo" src="logo.png" alt=""><span class="marca-nome">PIRES FILM</span><span class="marca-sub">Sorteador</span></div>
+    <div class="topo-acoes">
+      <div class="tipo" role="radiogroup" aria-label="Tipo">
+        <button type="button" role="radio" data-tipo="movie" aria-checked="true">Filmes</button>
+        <button type="button" role="radio" data-tipo="tv" aria-checked="false">Séries</button>
+      </div>
+      <button type="button" id="abrirConfig" class="engrenagem" aria-label="Configurações" title="Configurações">⚙</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside id="filtros" class="filtros" aria-label="Filtros">
+      <div class="filtros-topo">
+        <strong>Filtros</strong>
+        <button type="button" id="fecharFiltros" class="engrenagem" aria-label="Fechar filtros">✕</button>
+      </div>
+      <section>
+        <h2>Meus streamings</h2>
+        <label class="pais">País dos streamings
+          <select id="pais"></select>
+        </label>
+        <p class="dica">Marque os que você assina. Nenhum marcado = todos.</p>
+        <div id="streamings" class="streamings"></div>
+      </section>
+
+      <section>
+        <h2>Gêneros</h2>
+        <div id="generos" class="chips"></div>
+      </section>
+
+      <section class="linha">
+        <label>Duração
+          <select id="duracao"></select>
+        </label>
+        <label>Nota mínima
+          <select id="notaMin">
+            <option value="">Qualquer</option>
+            <option value="6">6+</option>
+            <option value="7">7+</option>
+            <option value="8">8+</option>
+          </select>
+        </label>
+      </section>
+
+      <section class="linha">
+        <label>Origem
+          <select id="origem">
+            <option value="">Qualquer</option>
+            <option value="US">Americano</option>
+            <option value="BR">Brasileiro</option>
+            <option value="europa">Europeu</option>
+            <option value="latina">Latino-americano</option>
+            <option value="asia">Asiático</option>
+          </select>
+        </label>
+        <label>Idioma original
+          <select id="idioma">
+            <option value="">Qualquer</option>
+            <option value="pt">Português</option>
+            <option value="en">Inglês</option>
+            <option value="es">Espanhol</option>
+            <option value="fr">Francês</option>
+            <option value="it">Italiano</option>
+            <option value="de">Alemão</option>
+            <option value="ko">Coreano</option>
+            <option value="ja">Japonês</option>
+          </select>
+        </label>
+      </section>
+
+      <section class="linha">
+        <label>Ano de <input id="anoDe" type="number" min="1900" max="2100" inputmode="numeric" placeholder="1990"></label>
+        <label>até <input id="anoAte" type="number" min="1900" max="2100" inputmode="numeric" placeholder="2026"></label>
+      </section>
+
+      <section>
+        <h2>Atores e diretores</h2>
+        <form id="formPessoa" class="busca">
+          <input id="buscaPessoa" placeholder="Ex.: Fernanda Montenegro" aria-label="Buscar ator ou diretor">
+          <button>Buscar</button>
+        </form>
+        <p id="avisoPessoa" class="dica" hidden>O TMDB só permite filtrar por pessoa em filmes.</p>
+        <div id="resPessoa" class="sugestoes"></div>
+        <div id="pessoas" class="chips"></div>
+      </section>
+
+      <section>
+        <h2>Cenas e temas</h2>
+        <p class="dica">As buscas de temas devem ser em inglês.</p>
+        <form id="formPalavra" class="busca">
+          <input id="buscaPalavra" placeholder="Em inglês: time travel, heist, zombie" aria-label="Buscar cena ou tema">
+          <button>Buscar</button>
+        </form>
+        <div id="resPalavra" class="sugestoes"></div>
+        <div id="palavras" class="chips"></div>
+      </section>
+
+      <section>
+        <label class="check"><input id="inverter" type="checkbox"> Busca invertida</label>
+        <p class="dica">Exclui os gêneros e as cenas/temas marcados em vez de exigir.</p>
+      </section>
+
+      <section>
+        <label class="pais">Época
+          <select id="epoca"></select>
+        </label>
+        <p id="dicaEpoca" class="dica">Filmes e séries da data comemorativa.</p>
+      </section>
+
+      <section>
+        <label class="check"><input id="soPires" type="checkbox"> Só recomendados Pires Film</label>
+        <p class="dica">Sorteia apenas entre os títulos com nota Pires Film (ignora os outros filtros).</p>
+      </section>
+      <button type="button" id="aplicarFiltros" class="sortear aplicar">Pronto</button>
+    </aside>
+
+    <main class="palco">
+      <div class="barra">
+        <button type="button" id="abrirFiltros" class="abrir-filtros" aria-controls="filtros" aria-expanded="false">Filtros <span id="qtdFiltros" hidden></span></button>
+        <button id="sortear" class="sortear">🎲 Sortear</button>
+      </div>
+      <div id="resultado" class="resultado" aria-live="polite">
+        <p class="vazio">Escolha seus filtros e toque em <strong>Sortear</strong>.</p>
+      </div>
+    </main>
+  </div>
+
+  <dialog id="config" class="config" aria-labelledby="configTitulo">
+    <form method="dialog">
+      <h2 id="configTitulo">Configurações</h2>
+      <section>
+        <h3>Limite de sorteios</h3>
+        <label class="check"><input id="limAtivo" type="checkbox"> Ativar limite</label>
+        <div class="linha">
+          <label>Sorteios <input id="limMax" type="number" min="1" max="50"></label>
+          <label>Espera (min) <input id="limMin" type="number" min="1" max="1440"></label>
+        </div>
+        <p id="limStatus" class="dica">Depois desses sorteios, o botão trava e mostra a contagem até liberar.</p>
+      </section>
+      <section>
+        <h3>Streamings exibidos</h3>
+        <p class="dica">Os marcados aparecem em "Meus streamings".</p>
+        <div id="cfgStreamings" class="streamings"></div>
+      </section>
+      <section id="instalar" hidden>
+        <h3>Instalar no celular</h3>
+        <p id="instalarTexto" class="dica">Abre em tela cheia, com ícone próprio.</p>
+        <button type="button" id="instalarBotao" class="botao" hidden>Instalar app</button>
+      </section>
+      <p class="dica">Dados do TMDB e do JustWatch. Este produto usa a API do TMDB, mas não é endossado nem certificado pelo TMDB.</p>
+      <button class="botao">Fechar</button>
+    </form>
+  </dialog>
+
+  <script src="notas-pires-film.js"></script>
+  <script src="comum.js"></script>
+  <script src="filtros.js"></script>
+  <script src="app.js"></script>
+  <script src="pwa.js"></script>
+</body>
+</html>
