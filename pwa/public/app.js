@@ -176,7 +176,7 @@ function atualizarTrava() {
   // Travado, nem o limite pode ser desligado: senão a trava não serve para nada.
   for (const s of ['#sortear', '#deNovo', '#limAtivo', '#limMax', '#limMin']) if ($(s)) $(s).disabled = travado;
   const seg = Math.ceil(resta / 1000);
-  $('#sortear').textContent = travado ? `🔒 Libera em ${Math.floor(seg / 60)}:${String(seg % 60).padStart(2, '0')}` : '🎲 Sortear';
+  $('#sortear').textContent = travado ? `Libera em ${Math.floor(seg / 60)}:${String(seg % 60).padStart(2, '0')}` : 'Sortear';
   $('#limStatus').textContent = travado ? 'Limite atingido. Aguarde a contagem.'
     : limite.ativo ? `Faltam ${limite.max - limite.usos} sorteio(s) até travar por ${limite.minutos} min.`
       : 'Depois desses sorteios, o botão trava e mostra a contagem até liberar.';
@@ -391,8 +391,8 @@ function renderResultado(d) {
         </div>
 
         <div class="acoes">
-          <button type="button" class="sortear pequeno" id="deNovo">🎲 Sortear outro</button>
-          ${trailer ? `<a class="botao" href="https://www.youtube.com/watch?v=${encodeURIComponent(trailer.key)}" target="_blank" rel="noopener">▶ Trailer</a>` : ''}
+          <button type="button" class="sortear pequeno" id="deNovo">Sortear outro</button>
+          ${trailer ? `<a class="botao" href="https://www.youtube.com/watch?v=${encodeURIComponent(trailer.key)}" target="_blank" rel="noopener">Trailer</a>` : ''}
           ${navigator.share ? '<button type="button" class="botao" id="compartilhar">Compartilhar</button>' : ''}
           ${br?.link ? `<a class="botao" href="${esc(br.link)}" target="_blank" rel="noopener">Ver no TMDB</a>` : ''}
         </div>
@@ -427,7 +427,7 @@ async function conferirJustWatch(d, ondeVer) {
     el?.classList.add(ok ? 'confirmado' : 'duvida');
     el?.setAttribute('title', `${p.provider_name} — ${ok ? 'confirmado' : 'não confirmado'} no JustWatch`);
   }
-  nota.textContent = '✓ confirmado no JustWatch · ⚠ não confirmado';
+  nota.textContent = '✓ confirmado no JustWatch · ? não confirmado';
 }
 
 // ---------- Início ----------

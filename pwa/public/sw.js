@@ -1,7 +1,8 @@
 // Rede primeiro (sempre a versão mais nova); sem internet ou com rede lenta, usa a cópia guardada.
-const CACHE = 'sorteador-v1';
+const CACHE = 'sorteador-v2';
 const ARQUIVOS = ['/', '/estilo.css', '/comum.js', '/filtros.js', '/notas-pires-film.js', '/app.js', '/pwa.js',
-  '/logo.png', '/icone-192.png', '/manifest.webmanifest', '/fontes/barlow-700.woff2'];
+  '/logo.svg', '/seta.svg', '/icone-192.png', '/manifest.webmanifest', 
+  '/fontes/chakra-petch-700.woff2', '/fontes/plex-mono-500.woff2', '/fontes/instrument-sans.woff2'];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(ARQUIVOS)).then(() => self.skipWaiting()));
